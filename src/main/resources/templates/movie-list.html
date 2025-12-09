@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Movies</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <header class="header-bar">
+        <div class="inner">
+            <div class="header-brand"><a th:href="@{/movies}" style="color:#fff;text-decoration:none;">Movie Booking</a></div>
+            <div class="nav-links">
+                <a th:if="${role == 'admin'}" href="/admin/movie/new">+ Add Movie</a>
+                <a href="/logout">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container" style="padding-top:24px;">
+        <div class="section-head">
+            <div>
+                <h2 style="margin-bottom:4px;">Now Showing</h2>
+                <div class="pill" th:text="${'Total movies: ' + movies.totalElements}">Total movies: 0</div>
+            </div>
+            <div th:if="${role == 'admin'}">
+                <a class="btn btn-primary" href="/admin/movie/new">Add Movie</a>
+            </div>
+        </div>
+
+        <div class="movies-grid">
+            <div class="movie-card" th:each="movie : ${movies.content}">
+                <div class="movie-title" th:text="${movie.title}">Movie Title</div>
+                <div class="meta" th:text="${movie.genre}">Genre</div>
+                <div class="meta" th:if="${movie.showTime != null && !#strings.isEmpty(movie.showTime)}">
+                    Show: <span th:text="${movie.showTime}">10:00 AM</span>
+                </div>
+                <div>
+                    <span class="badge badge-green" th:if="${movie.bookedSeats < movie.totalSeats}">
+                        <span th:text="${movie.totalSeats - movie.bookedSeats}">10</span> seats left
+                    </span>
+                    <span class="badge badge-red" th:unless="${movie.bookedSeats < movie.totalSeats}">
+                        Sold out
+                    </span>
+                </div>
+                <div class="meta">
+                    Booked <span th:text="${movie.bookedSeats}">0</span> / <span th:text="${movie.totalSeats}">100</span>
+                </div>
+                <div class="actions">
+                    <a class="btn btn-primary" th:if="${role == 'normal' && movie.bookedSeats < movie.totalSeats}"
+                       th:href="@{/book/{id}(id=${movie.id})}">Book Ticket</a>
+                    <span class="meta" th:if="${role == 'normal' && movie.bookedSeats >= movie.totalSeats}">No seats available</span>
+                    <span class="meta" th:if="${role == 'admin'}">Manage in DB</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

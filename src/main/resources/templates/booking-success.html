@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Booking Confirmed</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+        .success-box { width: 400px; margin: 0 auto; padding: 20px; border: 2px solid green; border-radius: 8px; background-color: #f0fff0; }
+        h1 { color: green; }
+        .details { margin: 20px 0; text-align: left; padding-left: 50px; }
+        .btn { background-color: blue; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+    <div class="success-box">
+        <h1>✅ Booking Confirmed!</h1>
+        
+        <h3 th:text="${message}">Success Message</h3>
+        
+        <div class="details" th:if="${movie != null}">
+            <p><strong>Movie:</strong> <span th:text="${movie.title}">Title</span></p>
+            <p><strong>Show Time:</strong> <span th:text="${movie.showTime}">10:00 AM</span></p>
+        </div>
+
+        <br>
+        <a href="/movies" class="btn">Back to Movie List</a>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Book Ticket</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+        .container { width: 300px; margin: 0 auto; border: 1px solid #ccc; padding: 20px; border-radius: 8px; }
+        input { width: 90%; padding: 8px; margin: 10px 0; }
+        button { background-color: blue; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; }
+        .info { background-color: #f0f0f0; padding: 10px; margin-bottom: 20px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Book Tickets</h2>
+        
+        <div class="info">
+            <h3 th:text="${movie.title}">Movie Title</h3>
+            <p>Seats Remaining: <b th:text="${movie.totalSeats - movie.bookedSeats}">50</b></p>
+        </div>
+
+        <form action="/book" method="post">
+            <input type="hidden" name="movieId" th:value="${movie.id}">
+            
+            <label>Your Email</label>
+            <input type="email" name="userEmail" placeholder="user@example.com" required>
+            
+            <label>Number of Seats</label>
+            <input type="number" name="noOfSeats" min="1" max="10" placeholder="1" required>
+            
+            <button type="submit">Confirm Booking</button>
+        </form>
+
+        <a href="/movies" style="display:block; margin-top:15px;">Cancel</a>
+    </div>
+
+</body>
+</html>

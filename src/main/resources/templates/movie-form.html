@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add New Movie</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+        form { width: 300px; margin: 0 auto; padding: 20px; border: 1px solid #ccc; border-radius: 8px; }
+        input { width: 90%; padding: 8px; margin: 10px 0; }
+        button { background-color: green; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; }
+        a { display: block; margin-top: 15px; color: #555; }
+    </style>
+</head>
+<body>
+
+    <h2>Add New Movie</h2>
+    
+    <form action="/admin/movie" method="post" th:object="${movie}">
+        <label>Movie Title</label>
+        <input type="text" th:field="*{title}" placeholder="e.g. Inception" required>
+        
+        <label>Genre</label>
+        <input type="text" th:field="*{genre}" placeholder="e.g. Sci-Fi" required>
+        
+        <label>Total Seats</label>
+        <input type="number" th:field="*{totalSeats}" placeholder="e.g. 100" required>
+        
+        <label>Show Time</label>
+        <input type="text" th:field="*{showTime}" placeholder="e.g. 10:00 AM">
+        
+        <button type="submit">Save Movie</button>
+    </form>
+
+    <a href="/movies">Cancel and Go Back</a>
+
+</body>
+</html>

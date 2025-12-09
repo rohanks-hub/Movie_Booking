@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<header class="site-header">
+    <div class="container">
+        <h2><a th:href="@{/}">Movie Booking</a></h2>
+        <nav>
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/admin/movie/new}" th:if="${#authorization.expression('hasRole(\'ADMIN\')')}">Add Movie</a>
+            <a th:href="@{/logout}">Logout</a>
+        </nav>
+    </div>
+</header>
+</body>
+</html>
